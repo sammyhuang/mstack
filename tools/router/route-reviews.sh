@@ -18,22 +18,22 @@ for n in $names; do mkdir -p "$(dir_of "$n")"; done
 # 1) keep the strong reviewer's queue short
 sd=$(dir_of "$strong")
 if [ -n "$sd" ] && [ "$(cnt "$sd")" -gt 2 ]; then
-  for f in $(ls -tr "$sd"/*.md 2>/dev/null); do
+  while IFS= read -r f; do
     [ "$(cnt "$sd")" -le 2 ] && break; is_sec "$f" && continue; [ "$(age_min "$f")" -lt 2 ] && continue
     to=$(least_loaded_other); [ -n "$to" ] || break
     mv "$f" "$(dir_of "$to")/" && msg="$msg
  - routed $(basename "$f") $strong -> $to"
-  done
+  done < <(ls -tr "$sd"/*.md 2>/dev/null)
 fi
 # 2) work stealing by idle, empty reviewers
 for taker in $names; do td=$(dir_of "$taker"); [ "$(cnt "$td")" -eq 0 ] && [ "$(idle_reads "$taker")" -ge 2 ] || continue
   for giver in $names; do [ "$giver" = "$taker" ] && continue; gd=$(dir_of "$giver"); gc=$(cnt "$gd"); [ "$gc" -ge 1 ] || continue
-    for f in $(ls -tr "$gd"/*.md 2>/dev/null); do
+    while IFS= read -r f; do
       if is_sec "$f" && [ "$taker" != "$strong" ]; then continue; fi
       oage=$(age_min "$f"); if [ "$gc" -ge 2 ] || [ "$oage" -ge 8 ]; then mv "$f" "$td/" && msg="$msg
  - routed $(basename "$f") $giver -> $taker (idle reviewer takes work)"; break 2; fi
       break
-    done
+    done < <(ls -tr "$gd"/*.md 2>/dev/null)
   done
 done
 # 3) nudge an idle reviewer whose oldest request has waited
