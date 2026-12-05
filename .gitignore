@@ -1,0 +1,12 @@
+local/
+.env
+.env.*
+*.key
+*.pem
+id_*
+*.log
+tmp/
+.DS_Store
+
+# markdown is the product here: override the global *.md ignore
+!*.md
