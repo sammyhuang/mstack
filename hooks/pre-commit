@@ -1,0 +1,17 @@
+#!/bin/bash
+# Refuse a commit that adds private or secret-looking text. Scans only the lines being added.
+# Private words come from local/deny-words.txt (one per line, git-ignored).
+root=$(git rev-parse --show-toplevel); added=$(git diff --cached -U0 --no-color | grep -E '^\+' | grep -vE '^\+\+\+ ')
+added=$(printf '%s\n' "$added" | sed 's/noreply@anthropic\.com//g')
+bad=0
+chk() { local hits; hits=$(printf '%s\n' "$added" | grep -inE "$2" | head -3); [ -n "$hits" ] && { echo "pre-commit: $1:"; printf '%s\n' "$hits" | cut -c1-120 | sed 's/^/    /'; bad=1; }; return 0; }
+chk "private key block"      -- '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+chk "token-like string"      -- '(gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|glpat-[A-Za-z0-9_-]{20,})'
+chk "private-network address" -- '(^|[^0-9.])100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)|(^|[^0-9.])(10\.[0-9]{1,3}|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]{1,3}\.[0-9]{1,3}([^0-9]|$)'
+chk "email address"          -- '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+chk "home-folder path"       -- '(/Users/[A-Za-z0-9._-]+/|/home/[a-z][a-z0-9_-]*/)'
+if [ -f "$root/local/deny-words.txt" ]; then
+  while IFS= read -r w; do [ -z "$w" ] && continue; hits=$(printf '%s\n' "$added" | grep -iF -- "$w" | head -2); [ -n "$hits" ] && { echo "pre-commit: private word '$w' (local/deny-words.txt):"; printf '%s\n' "$hits" | cut -c1-120 | sed 's/^/    /'; bad=1; }; done < "$root/local/deny-words.txt"
+else echo "pre-commit: warning: local/deny-words.txt is missing, so private words are NOT being checked"; fi
+[ $bad = 1 ] && { echo "pre-commit: commit refused. Remove the text above, or move it into local/."; exit 1; }
+exit 0
