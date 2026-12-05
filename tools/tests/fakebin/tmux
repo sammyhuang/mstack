@@ -1,0 +1,5 @@
+#!/bin/bash
+# fake tmux: logs every call; capture-pane prints $FAKE/pane.<target> when present
+echo "tmux $*" >> "$FAKE/tmux.log"
+case "$1" in capture-pane) t=""; while [ $# -gt 0 ]; do [ "$1" = -t ] && t=$2; shift; done; cat "$FAKE/pane.$t" 2>/dev/null;; esac
+exit 0
