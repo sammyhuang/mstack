@@ -1,0 +1,163 @@
+{
+ "generated_at": 1796459406,
+ "generated_iso": "2026-12-05T08:30:06Z",
+ "interval_seconds": 90,
+ "runners_readable": true,
+ "lanes": {
+  "linux-x64": {
+   "runners_total": 6,
+   "runners_online": 2,
+   "busy": 1,
+   "queued": 0,
+   "longest_wait_minutes": 0,
+   "parked": 0,
+   "runners": [
+    {
+     "name": "runner-linux-x64-1",
+     "busy": false
+    },
+    {
+     "name": "runner-linux-x64-2",
+     "busy": true,
+     "job": "build and test",
+     "branch": "feature/example-1",
+     "pr": null,
+     "minutes": 6
+    }
+   ],
+   "queued_jobs": []
+  },
+  "macos": {
+   "runners_total": 8,
+   "runners_online": 8,
+   "busy": 3,
+   "queued": 0,
+   "longest_wait_minutes": 0,
+   "parked": 0,
+   "runners": [
+    {
+     "name": "runner-macos-1",
+     "busy": false
+    },
+    {
+     "name": "runner-macos-2",
+     "busy": false
+    },
+    {
+     "name": "runner-macos-3",
+     "busy": true,
+     "job": "build and test",
+     "branch": "feature/example-2",
+     "pr": null,
+     "minutes": 6
+    },
+    {
+     "name": "runner-macos-4",
+     "busy": false
+    },
+    {
+     "name": "runner-macos-5",
+     "busy": false
+    },
+    {
+     "name": "runner-macos-6",
+     "busy": true,
+     "job": "build and test",
+     "branch": "feature/example-3",
+     "pr": 1114,
+     "minutes": 1
+    },
+    {
+     "name": "runner-macos-7",
+     "busy": false
+    },
+    {
+     "name": "runner-macos-8",
+     "busy": true,
+     "job": "build and test",
+     "branch": "feature/example-4",
+     "pr": null,
+     "minutes": 6
+    }
+   ],
+   "queued_jobs": []
+  },
+  "linux-arm": {
+   "runners_total": 8,
+   "runners_online": 4,
+   "busy": 1,
+   "queued": 0,
+   "longest_wait_minutes": 0,
+   "parked": 0,
+   "runners": [
+    {
+     "name": "runner-linux-arm-1",
+     "busy": false
+    },
+    {
+     "name": "runner-linux-arm-2",
+     "busy": true,
+     "job": "build and test",
+     "branch": "feature/example-5",
+     "pr": null,
+     "minutes": 6
+    },
+    {
+     "name": "runner-linux-arm-3",
+     "busy": false
+    },
+    {
+     "name": "runner-linux-arm-4",
+     "busy": false
+    }
+   ],
+   "queued_jobs": []
+  },
+  "windows": {
+   "runners_total": 2,
+   "runners_online": 2,
+   "busy": 2,
+   "queued": 1,
+   "longest_wait_minutes": 19,
+   "parked": 7,
+   "runners": [
+    {
+     "name": "runner-windows-1",
+     "busy": true,
+     "job": "build and test",
+     "branch": "feature/example-6",
+     "pr": 1107,
+     "minutes": 23
+    },
+    {
+     "name": "runner-windows-2",
+     "busy": true,
+     "job": "build and test",
+     "branch": "feature/example-7",
+     "pr": 1111,
+     "minutes": 29
+    }
+   ],
+   "queued_jobs": [
+    {
+     "lane": "windows",
+     "job": "build and test",
+     "branch": "feature/example-8",
+     "pr": 1110,
+     "wait_minutes": 19
+    }
+   ]
+  }
+ },
+ "hosted": {
+  "windows_minutes": 207,
+  "linux_minutes": 2826,
+  "macos_minutes": 0,
+  "est_dollars": 25.92,
+  "cache_age_minutes": 19
+ },
+ "stats": {
+  "windows_leg_median_minutes": 41,
+  "windows_legs_sampled": 2
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "example-owner/example-repo",
+  "roster": "/path/to/your/state/roster.txt",
+  "collect_seconds": 20,
+  "ci_seconds": 90,
+  "stall_minutes": 12,
+  "load_warn": 14,
+  "review_dir": "/path/to/your/reviews",
+  "review_dirs": {
+    "reviewer-1": "pending",
+    "reviewer-2": "pending2"
+  },
+  "remote": {
+    "host-b": "ssh -o ConnectTimeout=6 -o BatchMode=yes -i ~/.ssh/id_example your-user@host-b"
+  },
+  "show_detail": false,
+  "show_queue_head": false,
+  "model_hints": {
+    "steerer-1": "your model"
+  },
+  "web": {
+    "refresh_seconds": 10,
+    "stale_seconds": 90,
+    "sections": [
+      "alerts",
+      "sessions",
+      "ci",
+      "hosts"
+    ],
+    "columns": [
+      "name",
+      "host",
+      "role",
+      "model",
+      "state",
+      "queue",
+      "head",
+      "last_dispatch"
+    ],
+    "group_by": "kind",
+    "host_colors": {
+      "host-a": "#4f8cc9",
+      "host-b": "#c98a3f"
+    },
+    "ci_wait_amber_minutes": 20
+  },
+  "web_bind_extra": "",
+  "local_host": "host-a"
+}

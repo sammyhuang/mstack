@@ -1,0 +1,233 @@
+{
+ "generated_at": 1796468188,
+ "generated_iso": "2026-12-05T10:56:28Z",
+ "interval_seconds": 20,
+ "sessions": [
+  {
+   "name": "steerer-1",
+   "host": "host-a",
+   "kind": "steerer",
+   "role": "steers the others",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "steering",
+   "state_minutes": null,
+   "detail": "",
+   "background_tasks": null,
+   "queue_depth": null,
+   "queue_head": "",
+   "last_dispatch_minutes": null
+  },
+  {
+   "name": "builder-a",
+   "host": "host-a",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "working",
+   "state_minutes": 8,
+   "detail": "an example line of what the session is doing",
+   "background_tasks": 1,
+   "queue_depth": 3,
+   "queue_head": "an example queue item",
+   "last_dispatch_minutes": 8
+  },
+  {
+   "name": "builder-b",
+   "host": "host-a",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "working",
+   "state_minutes": 0,
+   "detail": "an example line of what the session is doing",
+   "background_tasks": 1,
+   "queue_depth": 0,
+   "queue_head": "",
+   "last_dispatch_minutes": 0
+  },
+  {
+   "name": "builder-c",
+   "host": "host-b",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "idle",
+   "state_minutes": null,
+   "detail": "",
+   "background_tasks": 1,
+   "queue_depth": 2,
+   "queue_head": "an example queue item",
+   "last_dispatch_minutes": 2
+  },
+  {
+   "name": "builder-d",
+   "host": "host-b",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "idle",
+   "state_minutes": null,
+   "detail": "",
+   "background_tasks": 1,
+   "queue_depth": 2,
+   "queue_head": "an example queue item",
+   "last_dispatch_minutes": 0
+  },
+  {
+   "name": "builder-e",
+   "host": "host-b",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "idle",
+   "state_minutes": 3,
+   "detail": "",
+   "background_tasks": 1,
+   "queue_depth": 3,
+   "queue_head": "an example queue item",
+   "last_dispatch_minutes": 4
+  },
+  {
+   "name": "builder-f",
+   "host": "host-b",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "idle",
+   "state_minutes": 11,
+   "detail": "",
+   "background_tasks": 0,
+   "queue_depth": 0,
+   "queue_head": "",
+   "last_dispatch_minutes": 12
+  },
+  {
+   "name": "builder-g",
+   "host": "host-b",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "working",
+   "state_minutes": 16,
+   "detail": "",
+   "background_tasks": 0,
+   "queue_depth": 3,
+   "queue_head": "an example queue item",
+   "last_dispatch_minutes": 16
+  },
+  {
+   "name": "ci-watcher",
+   "host": "host-b",
+   "kind": "builder",
+   "role": "writes code and docs",
+   "model": "Sonnet 5.5",
+   "model_source": "hint",
+   "state": "idle",
+   "state_minutes": 4,
+   "detail": "",
+   "background_tasks": 1,
+   "queue_depth": 4,
+   "queue_head": "an example queue item",
+   "last_dispatch_minutes": 5
+  },
+  {
+   "name": "reviewer-1",
+   "host": "host-a",
+   "kind": "reviewer",
+   "role": "reviews pushed heads",
+   "model": "K2.8 Preview",
+   "model_source": "pane",
+   "state": "idle",
+   "state_minutes": 56,
+   "detail": "",
+   "background_tasks": 0,
+   "queue_depth": 1,
+   "queue_head": "an example queue item",
+   "last_dispatch_minutes": null
+  },
+  {
+   "name": "reviewer-2",
+   "host": "host-a",
+   "kind": "reviewer",
+   "role": "reviews pushed heads",
+   "model": "DeepSeek V4.1 Flash",
+   "model_source": "pane",
+   "state": "idle",
+   "state_minutes": 18,
+   "detail": "",
+   "background_tasks": 0,
+   "queue_depth": 0,
+   "queue_head": "",
+   "last_dispatch_minutes": null
+  },
+  {
+   "name": "reviewer-3",
+   "host": "host-a",
+   "kind": "reviewer",
+   "role": "reviews pushed heads",
+   "model": "DeepSeek V4.1 Flash",
+   "model_source": "pane",
+   "state": "working",
+   "state_minutes": null,
+   "detail": "",
+   "background_tasks": 0,
+   "queue_depth": 0,
+   "queue_head": "",
+   "last_dispatch_minutes": null
+  }
+ ],
+ "hosts": {
+  "host-a": {
+   "load": [
+    7.2,
+    9.7,
+    10.5
+   ],
+   "swap_percent": 83
+  },
+  "host-b": {
+   "load": [
+    11.37,
+    11.32,
+    11.19
+   ],
+   "swap_percent": 79
+  }
+ },
+ "alerts": [],
+ "roster_file": "roster.txt",
+ "ui": {
+  "refresh_seconds": 10,
+  "stale_seconds": 90,
+  "sections": [
+   "alerts",
+   "sessions",
+   "ci",
+   "hosts"
+  ],
+  "columns": [
+   "name",
+   "host",
+   "role",
+   "model",
+   "state",
+   "queue",
+   "head",
+   "last_dispatch"
+  ],
+  "group_by": "kind",
+  "host_colors": {
+   "host-a": "#4f8cc9",
+   "host-b": "#c98a3f"
+  },
+  "ci_wait_amber_minutes": 20
+ }
+}
