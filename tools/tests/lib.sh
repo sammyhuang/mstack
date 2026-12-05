@@ -8,7 +8,7 @@ cat > "$MSTACK_CONFIG" <<CFG
 . "$T_ROOT/config.example.sh"
 MS_STATE_DIR="$T_TMP/state"; MS_QUEUE_DIR="\$MS_STATE_DIR/queues"; MS_ROSTER="\$MS_STATE_DIR/roster.txt"
 MS_REVIEW_ROOT="$T_TMP/reviews"; MS_REVIEW_DONE_DIRS="\$MS_REVIEW_ROOT/done"; MS_REVIEW_REMOTE_DONE=""
-MS_GATE_POLL=0; MS_FLAKE_REGISTRY="\$MS_STATE_DIR/known-flakes.txt"; MS_LANE_PRIORITY="\$MS_STATE_DIR/lane-priority.txt"
+MS_GATE_POLL=0; MS_PASTE_PAUSE=0; MS_FLAKE_REGISTRY="\$MS_STATE_DIR/known-flakes.txt"; MS_LANE_PRIORITY="\$MS_STATE_DIR/lane-priority.txt"
 ms_ssh() { echo "FAKE-SSH \$*" >> "$T_TMP/ssh.log"; return 0; }
 CFG
 export FAKE="$T_TMP/fake"; mkdir -p "$FAKE" "$T_TMP/state/queues" "$T_TMP/reviews/done"

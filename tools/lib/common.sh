@@ -31,11 +31,13 @@ ms_unlock() { local d="$MS_STATE_DIR/lock.$1"; [ "$(cat "$d/pid" 2>/dev/null)" =
 ms_mutex_take() {
   local d="$MS_STATE_DIR/mutex.$1" max=${2:-90} tries=0
   while ! mkdir "$d" 2>/dev/null; do
-    [ -d "$d" ] && [ $(( $(date +%s) - $(stat -f %m "$d" 2>/dev/null || stat -c %Y "$d") )) -gt "$max" ] && rmdir "$d" 2>/dev/null
+    [ -d "$d" ] && [ $(( $(date +%s) - $(ms_mtime "$d") )) -gt "$max" ] && rmdir "$d" 2>/dev/null
     tries=$((tries+1)); [ $tries -gt $((max+5)) ] && return 1; sleep 1
   done; return 0
 }
 ms_mutex_drop() { rmdir "$MS_STATE_DIR/mutex.$1" 2>/dev/null; return 0; }
+# file modification time in epoch seconds (macOS and Linux)
+ms_mtime() { stat -f %m "$1" 2>/dev/null || stat -c %Y "$1"; }
 # roster: lines "name|host|kind|role" -> ms_roster [kind]  prints "name host kind"
 ms_roster() { [ -f "$MS_ROSTER" ] || return 0; awk -F'|' -v k="${1:-}" '!/^#/ && NF>=3 && (k=="" || $3==k){print $1" "$2" "$3}' "$MS_ROSTER"; }
 ms_is_local() { [ "$1" = "$MS_LOCAL_HOST" ]; }

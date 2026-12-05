@@ -10,4 +10,5 @@ old=$(cut -d' ' -f1 "$G/$pr.pid" 2>/dev/null)
 if [ -n "$old" ] && kill -0 "$old" 2>/dev/null && ps -p "$old" -o args= | grep -q "safe-merge.sh $pr "; then kill "$old" 2>/dev/null; fi
 ms_detach "$G/$pr.log" "$D/safe-merge.sh" "$pr" "$sha" "$vf"
 echo "$MS_DETACHED_PID $sha" > "$G/$pr.pid"
+echo "$sha $vf" > "$G/$pr.args"      # lets the governor and the flake rerun re-arm exactly this gate
 echo "gate armed for PR $pr at ${sha:0:8} (log $G/$pr.log)"
