@@ -2,19 +2,21 @@
 
 **m = meshing.** A set of skills and small tools for a solo or home-based builder who wants to mesh everything they already own into one working team: their own Linux servers as hosts, a trusted private network (Tailscale) with SSH keys, local CI runners with occasional hosted runners as overflow, and a handful of AI sessions that build, review and ship together.
 
-Status: planning. Nothing here is finished.
+Status: first draft of the skill text. The tools (`tools/`) are being written alongside it; nothing here has been used by anyone but its author.
 
-## Planned skills
+## Skills (all present as drafts)
 
 | Skill | Purpose |
 |---|---|
-| `mesh` | The inventory of what you own and how it is reachable; which machines may be changed without asking; caps and budgets |
-| `steering` | One session steers the others: roles, roster, queues, orders, the watcher, asking the human in plain words, the mistake log |
+| `mesh` | The inventory of what you own and how it is reachable; which machines may be changed without asking; caps and budgets; the guard pattern for remote changes |
+| `steering` | The entry skill. One session steers the others: roles, roster, queues, orders, the watcher, asking the human in plain words, the mistake log |
 | `merge-path` | Reviews, gates, "read the findings first", never merge red |
 | `ci-lanes` | Local runners first, hosted runners as overflow, queue governor, spend caps, flake registry |
 | `final-runs` | Evidence, hand-over, walk-through, pausing the fleet |
-| `collector` | A light dashboard of sessions and CI lanes |
-| `scale-choice` | Sessions or short-lived helpers; model policy |
+| `collector` | A light dashboard of sessions and CI lanes (code in `tools/collector/`) |
+| `scale-choice` | Sessions or short-lived helpers; model policy; where code is written |
+
+Also: `templates/` (roster, mesh inventory, queue items, mistake log, owner ask) and `docs/worked-example.md` (a fictional week of a release, start here to see how the pieces fit).
 
 ## Rule: nothing private in this repo
 
