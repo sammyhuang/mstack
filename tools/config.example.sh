@@ -4,6 +4,7 @@
 # --- the repository the fleet works on
 MS_REPO="example-owner/example-repo"        # GitHub slug
 MS_INTEGRATION_BRANCH="integration"          # the branch pull requests merge into (never a protected branch)
+MS_REPO_DIR="$HOME/work/example-repo"       # a local clone the watcher may fetch (read-only use)
 MS_CI_WORKFLOW="CI"                          # name of the CI workflow whose runs the gate and reaper read
 MS_STEERER="steerer-1"                       # the steerer's own session name
 
@@ -58,3 +59,5 @@ MS_SPEND_ALERT=80; MS_SPEND_STOP=120                     # dollars: alert, and s
 # --- watcher
 MS_LOAD_WARN=40        # 5-minute load average that raises an alert
 MS_WATCH_SECS=60       # seconds between checks
+MS_IDLE_ALERT_MIN=15   # minutes a session may sit idle with work waiting before the watcher says so
+MS_IGNORE_BRANCHES="$MS_STATE_DIR/ignore-branches.txt"   # branches that need no pull request
