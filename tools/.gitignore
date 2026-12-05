@@ -1,0 +1,5 @@
+config.sh
+*.local
+collector/config.json
+collector/web/status.json
+collector/web/ci.json

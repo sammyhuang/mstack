@@ -1,0 +1,35 @@
+# FICTIONAL example. Copy to local/mesh.yaml and fill in your real setup there (that folder is git-ignored).
+owner: ada                       # a label, not an account name
+private_network: tailnet-example # the private network all hosts share
+hosts:
+  - name: laptop
+    kind: workstation
+    reach: local                 # the steerer's own machine
+    change_without_asking: true  # sessions here are yours to manage
+  - name: attic
+    kind: linux-server
+    reach: ssh-over-private-network
+    change_without_asking: false # needs the owner's explicit yes, with timing
+    runners: [linux-x64, linux-arm]
+    notes: "also hosts two builder sessions"
+  - name: closet
+    kind: windows-ci
+    reach: ssh-over-private-network
+    change_without_asking: false
+    runners: [windows]
+    notes: "two runner slots; never rebooted without a yes"
+  - name: cloud-vm
+    kind: small-cloud-vm
+    reach: ssh-over-private-network
+    change_without_asking: false
+    notes: "staging service lives here; its own web server is never touched"
+hosted_runners:
+  provider: example-forge
+  monthly_cap_usd: 100
+  alert_at_usd: 60
+  stop_moving_to_hosted_at_usd: 80
+secrets:
+  live_in: "a password manager and each host's own key store"
+  never_in: ["this repo", "chat", "logs", "queue files", "status pages"]
+guards:
+  remote_change_requires: ["diagnose first", "backup of what changes", "a second way in", "the owner's yes in words"]

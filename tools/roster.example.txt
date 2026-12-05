@@ -1,0 +1,6 @@
+# name|host|kind|role      kind is steerer, builder or reviewer. Sessions not listed here are ignored by every tool.
+steerer-1|host-a|steerer|steers the fleet: queues, gates, balance; does not build or review
+builder-a|host-a|builder|writes code on this host
+builder-b|host-b|builder|docs, evidence and closing work
+reviewer-1|host-a|reviewer|strong reviewer for security-sensitive changes
+reviewer-2|host-a|reviewer|regular reviews

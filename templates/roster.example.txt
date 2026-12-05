@@ -1,0 +1,11 @@
+# FICTIONAL. One line per session: name | host | kind | role. A session not listed here is ignored by every tool.
+steer     | laptop | steerer    | keeps the others busy; gates merges; asks the owner
+build-a   | laptop | builder    | owns core features (A side)
+build-b   | laptop | builder    | owns tests, docs, small fixes
+build-c   | attic  | builder    | owns the sync service
+build-d   | attic  | builder    | owns the command-line client
+review-1  | laptop | reviewer   | regular reviews
+review-2  | laptop | reviewer   | second reviewer; security-sensitive changes
+ci-watch  | attic  | specialist | queues, runners, spend, flakes, workflow security review
+evidence  | attic  | specialist | live runs against the real programs
+closer    | attic  | specialist | closes issues by hand with evidence; status pages

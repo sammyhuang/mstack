@@ -1,0 +1,18 @@
+#!/bin/bash
+# fake gh for the tests: answers from files in $FAKE (already in the shape the real --jq would print)
+a="$*"
+case "$a" in
+  "pr view "*"--json state,headRefOid,mergeStateStatus"*) cat "$FAKE/pr_state" 2>/dev/null || exit 1 ;;
+  "api repos/"*"/branches/"*) cat "$FAKE/tip_sha" ;;
+  "run list"*) cat "$FAKE/runs" 2>/dev/null ;;
+  "pr view "*"--json statusCheckRollup"*) cat "$FAKE/rows" ;;
+  "pr merge"*) echo "$a" >> "$FAKE/merge.log"; echo merged-by-fake ;;
+  "pr view "*"--json mergeCommit"*) echo '{"mergedAt":"now"}' ;;
+  "pr checks"*) cat "$FAKE/checks" 2>/dev/null ;;
+  "pr comment"*) echo "$a" >> "$FAKE/comment.log" ;;
+  "run rerun"*) echo "$a" >> "$FAKE/rerun.log" ;;
+  "api repos/"*"/actions/runs/"*"/jobs"*) cat "$FAKE/runjobs" 2>/dev/null ;;
+  "api repos/"*"/actions/runs/"*) cat "$FAKE/runinfo" 2>/dev/null ;;
+  "api repos/"*"/actions/jobs/"*"/logs") cat "$FAKE/joblog" 2>/dev/null ;;
+  *) echo "fake gh: unhandled: $a" >> "$FAKE/unhandled.log"; exit 1 ;;
+esac

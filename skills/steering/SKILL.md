@@ -34,8 +34,15 @@ Every cycle, in this order:
 - Every mistake becomes a row: what happened, the root cause, a guard.
 - Talk to the owner in plain words: what, why, what could go wrong, how to undo, and your recommendation.
 
-## Chapters
-1. `references/01-roles-and-roster.md`
-2. `references/02-queues-feeder-orders.md`
-3. `references/03-watcher.md`
-4. The merge path: see the `merge-path` skill.
+## Chapters and companion skills
+1. `references/01-roles-and-roster.md`: roles, the roster, assigning work.
+2. `references/02-queues-feeder-orders.md`: queues, the feeder, orders.
+3. `references/03-watcher.md`: the watcher and what each event means.
+4. `merge-path` skill: reviews, gates, never merge red.
+5. `ci-lanes` skill: local first, hosted as overflow, the queue governor, flakes.
+6. `final-runs` skill: the end game, the owner walk-through, the pause.
+7. `mesh` skill: the inventory and the guard pattern for remote changes. Read it first on a new setup.
+8. `scale-choice` skill: sessions or helpers, models, where code is written.
+9. `collector` skill: a light fleet dashboard.
+
+Templates are in `templates/`. A fictional week of a whole release is in `docs/worked-example.md`: read it once to see how the pieces fit.
