@@ -5,12 +5,20 @@ description: Close a finished phase or milestone of a software project run by a 
 
 # Milestone done
 
-Run this after the owner has merged the phase into the main integration branch. Order matters: **save first, then close, then delete**. Nothing in steps 4 to 6 happens without the owner's yes, and the owner's yes for one machine does not cover another.
+Run this after the owner has merged the phase into the main integration branch. Order matters: **save first, then close, then delete**. The gate in step 0 comes first. Nothing in steps 4 to 6 happens without the owner's yes, and the owner's yes for one machine does not cover another.
 
 ## Inputs to ask the owner for
 1. Which sessions to keep (usually: the steerer, one builder, one reviewer, and any the owner uses for other work).
 2. Whether the other machines (laptops, servers, runners) are in scope for cleanup. Runners stay as they are unless told otherwise.
 3. Whether the next phase starts now. Default: it does not. The owner gives an explicit go.
+
+## 0. Gate: the integration branch must be completely green
+Before any cleanup, and again before you say DONE:
+- Find the CI runs for the head commit of the integration branch (the merge commit of the phase). Every required check and every workflow that runs on that branch must have finished and passed. In progress, queued, cancelled, skipped-by-failure, or a parked leg all count as **not green**.
+- Read the list of check conclusions, do not infer from a badge. Zero failures, zero pending.
+- If anything is red: stop. Report which check, fix forward through the normal merge path, and wait for the new head to go fully green. Never rerun just to get a green (one rerun only for a shown infrastructure cause, recorded as such).
+- Record the head SHA and the time you saw it green in the hand-over. If the head moves (another merge), the gate resets.
+- Steps 1 to 8 may be prepared while waiting (read-only checks, hand-over drafts), but nothing is closed, archived-and-removed or deleted, and the word DONE is not used, until the gate is green. DONE is claimed only after the gate and every later step have passed.
 
 ## 1. Verify the merge
 - Find the merge commit and the head of the phase branch. If the host deletes the branch on merge, the head still lives at the pull request's own reference (`refs/pull/N/head`). Fetch it and tag it (for example `phase-N-final`) once the owner agrees.
