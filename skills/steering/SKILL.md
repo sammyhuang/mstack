@@ -46,3 +46,6 @@ Every cycle, in this order:
 9. `collector` skill: a light fleet dashboard.
 
 Templates are in `templates/`. A fictional week of a whole release is in `docs/worked-example.md`: read it once to see how the pieces fit.
+
+## CI lanes are part of the loop
+The steerer watches the CI lanes itself (see `ci-lanes`): run `tools/ci/lane-events.sh` with the watcher, act on its lines (park, unpark, start or stop approved runner VMs, move to hosted under the cap), and post the health line. Do not keep a separate standing CI session. Changes to workflow, runner, release or signing files go through the security lane in `ci-lanes`.
