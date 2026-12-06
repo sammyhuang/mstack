@@ -15,6 +15,7 @@ Status: first draft of the skill text. The tools (`tools/`) are being written al
 | `final-runs` | Evidence, hand-over, walk-through, pausing the fleet |
 | `collector` | A light dashboard of sessions and CI lanes (code in `tools/collector/`) |
 | `scale-choice` | Sessions or short-lived helpers; model policy; where code is written |
+| `milestone-done` | Close a phase: verify, hand-check and close issues, retire sessions, clean worktrees safely, size the next phase |
 
 Also: `templates/` (roster, mesh inventory, queue items, mistake log, owner ask) and `docs/worked-example.md` (a fictional week of a release, start here to see how the pieces fit).
 
