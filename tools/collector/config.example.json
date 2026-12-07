@@ -13,6 +13,7 @@
   "remote": {
     "host-b": "ssh -o ConnectTimeout=6 -o BatchMode=yes -i ~/.ssh/id_example your-user@host-b"
   },
+  "remote_path": "/usr/local/bin:/opt/homebrew/bin",
   "show_detail": false,
   "show_queue_head": false,
   "model_hints": {

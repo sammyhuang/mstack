@@ -6,7 +6,7 @@ ms_safe_name() { case "$1" in ''|*[!A-Za-z0-9._-]*) return 1;; *) return 0;; esa
 ms_panes_host() { local host=$1; shift; local n s script=""
   for s in "$@"; do ms_safe_name "$s" || continue; script="$script echo @@$s; tmux capture-pane -p -t '$s' 2>/dev/null | tail -16;"; done
   [ -n "$script" ] || return 0
-  if ms_is_local "$host"; then bash -c "$script"; else ms_ssh "$host" "export PATH=/usr/local/bin:/opt/homebrew/bin:\$PATH;$script" 2>/dev/null; fi
+  if ms_is_local "$host"; then bash -c "$script"; else ms_ssh "$host" "export PATH=${MS_REMOTE_PATH:-/usr/local/bin:/opt/homebrew/bin}:\$PATH;$script" 2>/dev/null; fi
 }
 # ms_pane_of DUMP NAME: cut one session's block out of a dump
 ms_pane_of() { echo "$1" | awk -v s="@@$2" '$0==s{f=1;next} /^@@/{f=0} f'; }

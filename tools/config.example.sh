@@ -16,6 +16,7 @@ MS_ROSTER="$MS_STATE_DIR/roster.txt"         # name|host|kind|role   (see roster
 # --- hosts: the steerer runs on MS_LOCAL_HOST; any other host is reached with ms_ssh
 MS_LOCAL_HOST="host-a"
 MS_SSH_TARGET_HOST_B="your-user@host-b"       # user@address of the other host (a name from your ssh config works too)
+MS_REMOTE_PATH="/usr/local/bin:/opt/homebrew/bin"   # PATH prefix set in remote shells so tmux is found (the collector also reads this variable)
 ms_ssh() {                                    # usage: ms_ssh HOST 'remote command'   (reads stdin and passes it on)
   case "$1" in
     host-b) ssh -o ConnectTimeout=6 -o BatchMode=yes -o ServerAliveInterval=10 -o ServerAliveCountMax=3 -i ~/.ssh/id_example "$MS_SSH_TARGET_HOST_B" "$2" ;;

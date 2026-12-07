@@ -5,7 +5,7 @@
 # Processes are tracked by pid file in the state dir; stop with: run.sh stop
 D=$(cd "$(dirname "$0")" && pwd); . "$D/../lib/common.sh"; ms_load_config || exit 2
 CFGF=${MS_COLLECTOR_CONFIG:-$D/config.json}; [ -f "$CFGF" ] || { echo "no $CFGF: copy config.example.json to config.json and edit it"; exit 1; }
-export MS_STATE_DIR MS_COLLECTOR_CONFIG="$CFGF"; P="$MS_STATE_DIR/collector"; mkdir -p "$P"
+export MS_STATE_DIR MS_REMOTE_PATH MS_COLLECTOR_CONFIG="$CFGF"; P="$MS_STATE_DIR/collector"; mkdir -p "$P"
 if [ "$1" = stop ]; then for f in "$P"/*.pid; do [ -f "$f" ] || continue; p=$(cat "$f"); ps -p "$p" -o args= | grep -qE "collect(_ci)?\.py|http\.server" && kill "$p" && echo "stopped $(basename "$f" .pid)"; rm -f "$f"; done; exit 0; fi
 PORT=${1:-8787}; EXTRA=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("web_bind_extra",""))' "$CFGF")
 alive() { [ -f "$P/$1.pid" ] && kill -0 "$(cat "$P/$1.pid")" 2>/dev/null; }
