@@ -1,5 +1,5 @@
 'use strict';
-// Run: node --test ~/dev/personal/fleet-tools/test/     (no browser, no libraries)
+// Run: node --test tools/collector/test/     (no browser, no libraries)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -379,7 +379,7 @@ test('ci: lane cards in a fixed order with counts, parked only when above zero',
 test('ci: runner rows show the job with PR number or branch and minutes; idle says idle', () => {
   const m = ciModel(ciSample());
   const win = lane(m, 'windows').runners;
-  assert.equal(win[0].text, 'build and test · PR #1107 · 23 m');
+  assert.equal(win[0].text, 'build and test · PR #12 · 23 m');
   assert.equal(win[0].state, 'busy');
   const lx = lane(m, 'linux-x64').runners;
   assert.deepEqual([lx[0].state, lx[0].text], ['idle', 'idle']);
@@ -388,7 +388,7 @@ test('ci: runner rows show the job with PR number or branch and minutes; idle sa
 
 test('ci: queued jobs listed (first 6), with the wait; empty queue lists nothing', () => {
   const m = ciModel(ciSample());
-  assert.deepEqual(lane(m, 'windows').queued.map((q) => q.text), ['build and test · PR #1110 · waiting 19 m']);
+  assert.deepEqual(lane(m, 'windows').queued.map((q) => q.text), ['build and test · PR #13 · waiting 19 m']);
   assert.deepEqual(lane(m, 'linux-x64').queued, []);                     // empty queue
   assert.equal(lane(m, 'linux-x64').moreQueued, 0);
   const ci = ciSample();
@@ -533,7 +533,7 @@ test('ci: app.js draws the panel into a fake DOM; stale shows "unknown / N min o
   const texts = all(parts.main).map((n) => n.textContent);
   assert.ok(texts.includes('CI lanes'));
   assert.ok(texts.includes('2/2 online, busy 2, queued 1, longest wait 19 min, parked 7'));
-  assert.ok(texts.some((t) => t.startsWith('queued: build and test · PR #1110')));
+  assert.ok(texts.some((t) => t.startsWith('queued: build and test · PR #13')));
   const ciBox = (parts) => parts.main.children.find((n) => /^ci\b/.test(n.className));
   assert.ok(all(ciBox(parts)).every((n) => !/\bamber\b/.test(n.className)));   // 19 min < 20: nothing amber in the CI part
   const p2 = { header: node('h'), banner: node('d'), main: node('m') };

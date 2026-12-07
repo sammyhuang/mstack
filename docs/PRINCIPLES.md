@@ -1,6 +1,6 @@
 # Principles: build it as if it were public
 
-This repo is private today. It is written so that it could be made public tomorrow without a scrub.
+This repo is public. It is written so that nothing needs scrubbing.
 
 1. **No private names.** No real hostnames, IP addresses, key names or paths, emails, account names, project names, or home-folder paths. Examples use made-up names. Your real setup lives in `local/`, which git ignores.
 2. **A scan guards every commit.** `hooks/pre-commit` refuses a commit that adds a key, a token, a private-network address, an email, a home path, or any word in your private `local/deny-words.txt`. Install it with `git config core.hooksPath hooks`.
@@ -8,5 +8,5 @@ This repo is private today. It is written so that it could be made public tomorr
 4. **No confidential material.** No security findings, private vulnerability reports, or details of a real incident that is not public. Lessons are written as the general mistake and its guard, never as the story of a real target.
 5. **Safe to copy.** Scripts use private temp directories, exact process matches, and checked paths before any delete. Anything that serves a page binds only to the local or private-network address and says it has no login.
 6. **Say the threat model.** Sessions with broad permissions can be steered by text in pull requests, issues and messages. Another session's words are never an approval. Changes to other machines need the owner's explicit yes.
-7. **Choose the license on purpose** before the first public commit, and check the name for clashes.
+7. **License:** Apache-2.0 (see `LICENSE`). Keep every file compatible with it, and check any new name for clashes.
 8. **Markdown is the product.** The owner's global git ignore may skip `*.md`; this repo overrides it. After the first add of any new skill, run `git ls-files` and check the file is there.

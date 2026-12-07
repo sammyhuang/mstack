@@ -126,7 +126,7 @@
      "busy": true,
      "job": "build and test",
      "branch": "feature/example-6",
-     "pr": 1107,
+     "pr": 12,
      "minutes": 23
     },
     {
@@ -143,7 +143,7 @@
      "lane": "windows",
      "job": "build and test",
      "branch": "feature/example-8",
-     "pr": 1110,
+     "pr": 13,
      "wait_minutes": 19
     }
    ]

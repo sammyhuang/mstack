@@ -1,10 +1,10 @@
 # mstack
 
-**m = meshing.** A set of skills and small tools for a solo or home-based builder who wants to mesh everything they already own into one working team: their own Linux servers as hosts, a trusted private network (Tailscale) with SSH keys, local CI runners with occasional hosted runners as overflow, and a handful of AI sessions that build, review and ship together.
+**m = meshing.** A set of skills and small tools for a solo or home-based builder who wants to mesh everything they already own into one working team: their own Linux servers as hosts, a trusted private network (for example Tailscale or WireGuard) with SSH keys, local CI runners with occasional hosted runners as overflow, and a handful of AI sessions that build, review and ship together.
 
-Status: first draft of the skill text. The tools (`tools/`) are being written alongside it; nothing here has been used by anyone but its author.
+Status: early release. Tested offline with fakes (`tools/tests/run-all.sh`); used in real work by its author only. The pane parsing in the collector targets one specific terminal UI and is best-effort.
 
-## Skills (all present as drafts)
+## Skills
 
 | Skill | Purpose |
 |---|---|
@@ -22,3 +22,7 @@ Also: `templates/` (roster, mesh inventory, queue items, mistake log, owner ask)
 ## Rule: nothing private in this repo
 
 No real hostnames, IP addresses, key names or paths, emails, account names or project names. Examples use made-up names. Your real setup lives in a local, git-ignored `local/` folder. A secret scan runs before every commit.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

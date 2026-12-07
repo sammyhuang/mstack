@@ -46,7 +46,7 @@ MS_GATE_POLL=60                    # seconds between gate checks
 MS_FLAKE_JOB_RE='test'                     # CI jobs whose logs hold per-test failure lines (a failed job that does not match is never auto-rerun)
 MS_FLAKE_LOG_RE='^[0-9TZ:.-]+ test [A-Za-z0-9_:]+ \.\.\. FAILED'   # one failing test per line; the 3rd word is the test name (Rust test output)
 MS_FLAKE_REGISTRY="$MS_STATE_DIR/known-flakes.txt"       # test | tracking issue | note
-MS_LANE_JOB_RE='clippy \+ test \(windows'                # job names of the scarce CI lane the governor controls (empty = no governor)
+MS_LANE_JOB_RE='build and test \(windows'                # job names of the scarce CI lane the governor controls (empty = no governor)
 MS_LANE_CAP=2                                            # runners in that lane
 MS_LANE_PRIORITY="$MS_STATE_DIR/lane-priority.txt"       # branch names, most important first
 MS_RUNNER_OFFLINE_RE=""                                  # runner-name pattern whose offline state is an alert (empty = none)

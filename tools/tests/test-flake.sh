@@ -11,7 +11,7 @@ case "$(m '{"failed":["the_flaky_one"],"has_unnamed_failure":true}')" in UNKNOWN
 case "$(m '{"failed":[],"has_unnamed_failure":false}')" in UNKNOWN*) pass;; *) fail "no failing test found";; esac
 # the whole script, with a fake gh
 setup() { rm -f "$FAKE"/* "$T_TMP/state"/flake-rerun.done.*; echo "completed 1 abcdef1234567890" > "$FAKE/runinfo"
-  printf 'clippy + test (linux)|https://example.invalid/o/r/actions/runs/55/job/9\nmerge gate|https://example.invalid/o/r/actions/runs/55/job/10\n' > "$FAKE/checks"
+  printf 'build and test (linux)|https://example.invalid/o/r/actions/runs/55/job/9\nmerge gate|https://example.invalid/o/r/actions/runs/55/job/10\n' > "$FAKE/checks"
   echo "2026-01-01T00:00:00Z test the_flaky_one ... FAILED" > "$FAKE/joblog"; }
 setup; out=$("$T_ROOT/ci/flake-rerun.sh" 7); case "$out" in AUTO-RERUN*"#101"*) pass;; *) fail "registered flake should rerun: $out";; esac
 [ -f "$FAKE/rerun.log" ] && grep -q -- "--failed" "$FAKE/rerun.log" && pass || fail "no rerun of the failed jobs"; [ -f "$FAKE/comment.log" ] && pass || fail "no documented cause posted"
