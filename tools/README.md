@@ -28,7 +28,7 @@ State (queues, clocks, locks, pid files) lives in `MS_STATE_DIR`, a private dire
 | `ci/` | `flake-rerun.sh`, `flake-match.py` | One automatic rerun when EVERY failed job failed only on registered flakes; never twice. |
 | `ci/` | `hosted-spend.sh`, `hosted-spend-cached.sh`, `spend-guard.sh` | Estimate hosted-runner spend; the cached wrapper never blocks; the guard prints ALERT or STOP at your thresholds. |
 | `ci/` | `reap-stale-runs.sh`, `stale-runs.py` | Cancel runs that are provably useless (old tip, closed PR, moved head). |
-| `cleanup/` | `worktree-cleanup.py`, `dirty-archive.py` | After a milestone: classify and remove worktrees (dry run unless `--apply`). The first bundles unmerged heads; the second saves dirty worktrees (patch, untracked files, head bundle) before removing them. Both verify the bundle before removing anything. |
+| `cleanup/` | `worktree-cleanup.py`, `dirty-archive.py` | After a milestone: classify and remove worktrees (dry run unless `--apply`). The first bundles unmerged heads; the second saves dirty worktrees (patch, untracked files, head bundle) before removing them. Archive files and `refs/archive/...` names are the folder name plus 8 hex of a hash of the full path, so same-named worktrees never collide; a name that already exists is refused (that worktree stays, exit 1). Both verify the bundle before removing anything. |
 | `collector/` | `collect.py`, `collect_ci.py`, `run.sh`, `web/` | A light dashboard of sessions and CI lanes. See below. |
 
 ## Safety notes (read before copying)

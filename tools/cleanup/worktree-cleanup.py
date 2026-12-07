@@ -5,7 +5,7 @@ Default is a dry run. REF is the merged pull request's head ref (git fetch origi
 Dirty worktrees and those under --keep-path are never touched. Unmerged heads go into a verified bundle first.
 WARNING: the bundle holds full history of those branches, which can include secrets committed by mistake. Keep it private, outside the repo.
 """
-import argparse, os, subprocess, sys
+import argparse, hashlib, re, os, subprocess, sys
 
 def git(*a, cwd=None):
     return subprocess.run(["git", *a], capture_output=True, text=True, cwd=cwd)
@@ -38,17 +38,23 @@ def main():
         (unm if plus else safe).append(w)
     print(f"safe {len(safe)} | unmerged (bundle first) {len(unm)} | dirty (left alone) {len(dirty)} | in use {len(kept)}")
     if not a.apply: print("dry run: nothing changed"); return
-    refs = []
+    refs = []; seen = set(); blocked = []
     for w in unm + dirty:
-        r = "refs/archive/milestone/" + os.path.basename(w["path"]); git("update-ref", r, w["head"]); refs.append(r)
+        rp = os.path.realpath(w["path"])
+        r = "refs/archive/milestone/%s-%s" % (re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(rp)), hashlib.sha1(rp.encode()).hexdigest()[:8])
+        if r in seen or git("show-ref", "--verify", "--quiet", r).returncode == 0:
+            blocked.append(w["path"]); continue
+        seen.add(r); git("update-ref", r, w["head"]); refs.append(r)
     if refs:
         git("bundle", "create", a.bundle, *refs)
         if git("bundle", "verify", a.bundle).returncode != 0: sys.exit("bundle did not verify: nothing removed")
     removed, failed = 0, []
     for w in safe + unm:
+        if w["path"] in blocked: failed.append((os.path.basename(w["path"]), "archive ref already exists, left in place")); continue
         r = git("worktree", "remove", "--force", w["path"])
         if r.returncode == 0: removed += 1
         else: failed.append((os.path.basename(w["path"]), r.stderr.strip()[:80]))
     git("worktree", "prune"); print(f"removed {removed}; not removed: {failed}")
+    if failed: sys.exit(1)
 
 main()

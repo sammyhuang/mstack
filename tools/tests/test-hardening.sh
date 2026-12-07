@@ -39,8 +39,26 @@ out=$(cd "$R" && python3 "$T_ROOT/cleanup/dirty-archive.py" --archive "$T_TMP/ar
 [ -d "$T_TMP/wt-dirty" ] && pass || fail "dry run removed a worktree"
 # --apply: patch, tar and a verified bundle first, archive folder private, then the worktree goes
 out=$(cd "$R" && python3 "$T_ROOT/cleanup/dirty-archive.py" --archive "$T_TMP/arch" --apply 2>&1); case "$out" in *"saved and removed 1"*) pass;; *) fail "dirty-archive apply: $out";; esac
-[ -s "$T_TMP/arch/dirty-heads.bundle" ] && [ -s "$T_TMP/arch/dirty/wt-dirty-untracked.tar.gz" ] && pass || fail "archive files missing"
+[ -s "$T_TMP/arch/dirty-heads.bundle" ] && [ -s "$T_TMP/arch"/dirty/wt-dirty-*-untracked.tar.gz ] && pass || fail "archive files missing"
 eq "archive folder is private" 700 "$(stat -f %Lp "$T_TMP/arch" 2>/dev/null || stat -c %a "$T_TMP/arch")"
 [ ! -d "$T_TMP/wt-dirty" ] && pass || fail "worktree not removed after a verified save"
 grep -q "keep.*private\|must be kept private" "$T_ROOT/cleanup/dirty-archive.py" && pass || fail "dirty-archive header lacks the secrets warning"
+# same folder name under two parents, plus a path with a space and a quote: nothing may overwrite anything
+R2=$T_TMP/repo2; git init -q "$R2" && GIT_AUTHOR_NAME=t GIT_COMMITTER_NAME=t GIT_AUTHOR_EMAIL=t GIT_COMMITTER_EMAIL=t git -C "$R2" commit -q --allow-empty -m init
+mkdir -p "$T_TMP/p1" "$T_TMP/p2" "$T_TMP/p3"
+git -C "$R2" worktree add -q "$T_TMP/p1/same" -b s1 2>/dev/null; git -C "$R2" worktree add -q "$T_TMP/p2/same" -b s2 2>/dev/null
+git -C "$R2" worktree add -q "$T_TMP/p3/sp ace" -b s3 2>/dev/null
+echo one > "$T_TMP/p1/same/one.txt"; echo two > "$T_TMP/p2/same/two.txt"; echo q > "$T_TMP/p3/sp ace/it's \"q\".txt"
+out=$(cd "$R2" && python3 "$T_ROOT/cleanup/dirty-archive.py" --archive "$T_TMP/arch2" --apply 2>&1); rc "same-name worktrees apply" 0 $?
+case "$out" in *"saved and removed 3"*) pass;; *) fail "same-name apply: $out";; esac
+eq "three distinct patches" 3 "$(ls "$T_TMP/arch2/dirty"/*.patch | wc -l | tr -d ' ')"
+eq "three distinct refs" 3 "$(git -C "$R2" for-each-ref refs/archive/dirty | wc -l | tr -d ' ')"
+eq "same-name tars hold their own file" "one.txt two.txt" "$(for f in "$T_TMP/arch2"/dirty/same-*-untracked.tar.gz; do tar tzf "$f"; done | sort | tr '\n' ' ' | sed 's/ $//')"
+tar tzf "$T_TMP/arch2"/dirty/sp_ace-*-untracked.tar.gz | grep -q "it's \"q\".txt" && pass || fail "odd path not saved"
+# a target that already exists: refuse that worktree, leave it in place, exit non-zero
+git -C "$R2" worktree add -q "$T_TMP/p1/same" -b s4 2>/dev/null; echo three > "$T_TMP/p1/same/three.txt"
+h=$(python3 -c "import hashlib,os,sys;print(hashlib.sha1(os.path.realpath(sys.argv[1]).encode()).hexdigest()[:8])" "$T_TMP/p1/same")
+echo keep > "$T_TMP/arch2/dirty/same-$h.patch"
+out=$(cd "$R2" && python3 "$T_ROOT/cleanup/dirty-archive.py" --archive "$T_TMP/arch2" --apply 2>&1); rc "existing target refused" 1 $?
+[ -d "$T_TMP/p1/same" ] && [ "$(cat "$T_TMP/arch2/dirty/same-$h.patch")" = keep ] && pass || fail "existing target overwritten or worktree removed: $out"
 finish hardening
