@@ -2,7 +2,9 @@
 """Classify and (optionally) remove git worktrees after a milestone merge.
 Usage: worktree-cleanup.py --pr-ref REF --bundle PATH [--keep-path PATH ...] [--merged-heads FILE] [--apply]
 Default is a dry run. REF is the merged pull request's head ref (git fetch origin refs/pull/N/head:REF).
-Dirty worktrees and those under --keep-path are never touched. Unmerged heads go into a verified bundle first."""
+Dirty worktrees and those under --keep-path are never touched. Unmerged heads go into a verified bundle first.
+WARNING: the bundle holds full history of those branches, which can include secrets committed by mistake. Keep it private, outside the repo.
+"""
 import argparse, os, subprocess, sys
 
 def git(*a, cwd=None):

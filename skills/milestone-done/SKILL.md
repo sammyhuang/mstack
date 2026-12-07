@@ -53,7 +53,7 @@ Read-only first, then delete:
    - **unmerged**: its patches are not in the merged history. Compare patch content with `git cherry` against the pull request reference. Do **not** use ancestry against the integration branch: a squash merge hides it.
 3. Bundle every unmerged head into one `git bundle`, verify it, and keep it outside the repository. Pin the heads with archive refs so the bundle is complete. Only then remove worktrees (`git worktree remove`, then `git worktree prune`).
 4. Report: removed, kept and why, bytes reclaimed, what could not be removed (locked worktrees need their lock reason read, not forced).
-`tools/cleanup/` has the classifier and the remover.
+`tools/cleanup/worktree-cleanup.py` is the classifier and remover (dry run unless `--apply`; unmerged heads go into a verified bundle first). `tools/cleanup/dirty-archive.py` saves and removes the dirty worktrees it leaves alone (patch, untracked files, head bundle; dry run unless `--apply`). Both write archives that can hold secrets: keep the bundle and the archive folder private and outside the repository.
 
 ## 6. Branches
 Delete remote branches only for merged pull requests, and only on the owner's yes. Keep any branch holding unmerged work the owner has not dropped.
