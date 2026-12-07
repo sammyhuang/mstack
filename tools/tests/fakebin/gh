@@ -11,6 +11,8 @@ case "$a" in
   "pr checks"*) cat "$FAKE/checks" 2>/dev/null ;;
   "pr comment"*) echo "$a" >> "$FAKE/comment.log" ;;
   "run rerun"*) echo "$a" >> "$FAKE/rerun.log" ;;
+  "api repos/"*"/actions/runners"*) cat "$FAKE/runners" 2>/dev/null; exit 0 ;;
+  "api repos/"*"/actions/runs?status="*) cat "$FAKE/queued" 2>/dev/null; exit 0 ;;
   "api repos/"*"/actions/runs/"*"/jobs"*) cat "$FAKE/runjobs" 2>/dev/null ;;
   "api repos/"*"/actions/runs/"*) cat "$FAKE/runinfo" 2>/dev/null ;;
   "api repos/"*"/actions/jobs/"*"/logs") cat "$FAKE/joblog" 2>/dev/null ;;

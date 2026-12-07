@@ -40,3 +40,17 @@ A failure before any project code ran (a download timeout, a missing temp folder
 2. Classify: registered flaky test; infrastructure; a head built before a fix; a parked leg; a real failure.
 3. Real failure: fix forward in a small pull request (see `merge-path`). Never rerun to turn it green.
 4. Say the class in your one-line report, with the job and runner.
+
+## The steerer owns the lanes (no standing CI session)
+Lane monitoring and rebalancing are a duty of the steering session, not of a separate "pipeline" session. A separate session can only advise; it cannot see gates, queues or what the builders are about to push, so its findings arrive a cycle late.
+- **Events, not logs.** `tools/ci/lane-events.sh` prints one line per condition: lane starved (queued jobs, no runner online), wait above the amber limit, runner offline, host load above the limit, hosted spend above alert or stop. The watcher includes these lines; the steerer reads conclusions only.
+- **Acts without asking:** park and unpark under the governor rules, refresh the priority list when pull requests open or merge, start or stop the owner-approved runner VMs as load changes, move a lane to hosted while spend is under the stop limit, post the periodic health line.
+- **Needs the owner's yes:** runner configuration, network or service changes on any machine, reboots, anything that raises the hosted cap.
+- **Hand-over rule:** if a CI specialist session ever exists, it ends with a written hand-over of every watch, script and threshold; they then live in the steerer's tools.
+
+## The security lane (workflow, runner, release and signing files)
+A change to anything that decides what is trusted gets a security review in addition to the normal review: workflow files, runner scripts and hooks, release and update-publishing, signing, secrets handling, crypto, pairing and credentials.
+- The pull request is flagged when it is opened (a label or a line in the description).
+- The reviewer is a **fresh agent every time**, never the author and never a session that carried assumptions from the build, on the strongest model the owner allows for security.
+- Questions it answers: which secrets and permissions does each job get; can an untrusted branch or fork trigger it on a self-hosted runner; is any gate weakened or skipped; are third-party actions pinned; can a runner script reach other machines; is the signing and update path unchanged.
+- The merge gate does not arm until a security verdict exists for the exact head commit. A later push resets it.

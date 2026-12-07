@@ -4,7 +4,7 @@ A queue item is one line. It is self-contained: verb first, what, where the resu
 
 ## Good
 - `Write the retry-on-timeout fix for the sync client (issue 41): one small PR into the integration branch; push first, then ask for ONE review; do not merge the tip unless it conflicts; one line on the status thread when done or blocked.`
-- `Close by hand, with PR and test as evidence, every issue that merges #52 to #55 finished; one comment on the epic with the list.`
+- `Close by hand, with PR and test as evidence, every issue that merges #10 to #13 finished; one comment on the epic with the list.`
 - `BUILD the audit-list read operation LOCALLY (local branch, no push until I say go); design note first as a comment on its issue; report every 90 minutes in one line. Long item: do not pull another until done or blocked.`
 
 ## Bad

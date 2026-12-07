@@ -7,7 +7,7 @@ ms_deliver() { local s=$1 host=$2 f=$3
     tmux send-keys -t "$s" C-u; tmux load-buffer "$f"; tmux paste-buffer -t "$s"; sleep "${MS_PASTE_PAUSE:-1}"; tmux send-keys -t "$s" Enter
   else
     ms_mutex_take order 90 || { echo "ms_deliver: could not take the order mutex" >&2; return 1; }
-    ms_ssh "$host" "export PATH=/usr/local/bin:/opt/homebrew/bin:\$PATH; tmux send-keys -t '$s' C-u && tmux load-buffer -b so_$s - && tmux paste-buffer -p -d -b so_$s -t '$s' && sleep 1 && tmux send-keys -t '$s' Enter" < "$f"
+    ms_ssh "$host" "export PATH=${MS_REMOTE_PATH:-/usr/local/bin:/opt/homebrew/bin}:\$PATH; tmux send-keys -t '$s' C-u && tmux load-buffer -b so_$s - && tmux paste-buffer -p -d -b so_$s -t '$s' && sleep 1 && tmux send-keys -t '$s' Enter" < "$f"
     local r=$?; ms_mutex_drop order; return $r
   fi
 }

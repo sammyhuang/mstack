@@ -44,5 +44,5 @@ ms_is_local() { [ "$1" = "$MS_LOCAL_HOST" ]; }
 # the last N lines of a session's pane, wherever it lives
 ms_pane() { local name=$1 host=$2 n=${3:-16}
   if ms_is_local "$host"; then tmux capture-pane -p -t "$name" 2>/dev/null | tail -"$n"
-  else ms_ssh "$host" "export PATH=/usr/local/bin:/opt/homebrew/bin:\$PATH; tmux capture-pane -p -t '$name' 2>/dev/null | tail -$n" 2>/dev/null; fi
+  else ms_ssh "$host" "export PATH=${MS_REMOTE_PATH:-/usr/local/bin:/opt/homebrew/bin}:\$PATH; tmux capture-pane -p -t '$name' 2>/dev/null | tail -$n" 2>/dev/null; fi
 }

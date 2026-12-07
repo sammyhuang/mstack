@@ -17,6 +17,9 @@ QUEUES = CFG.get("queue_dir", os.path.join(STATE_ROOT, "queues"))    # <name>.q,
 REVIEW = os.path.expanduser(CFG.get("review_dir", "~/reviews"))
 REVIEW_DIRS = CFG.get("review_dirs", {})            # {"reviewer-name": "queue-dir-under-review_dir"}
 REMOTE = CFG.get("remote", {})                     # {"host-b": "ssh -o BatchMode=yes -i ~/.ssh/KEY user@host-b"}: how to reach a host other than this one
+# PATH prefix for remote shells (tmux often lives outside a non-interactive ssh PATH): env MS_REMOTE_PATH, then config.json "remote_path"
+REMOTE_PATH = os.environ.get("MS_REMOTE_PATH") or CFG.get("remote_path") or "/usr/local/bin:/opt/homebrew/bin"
+SAFE_NAME = re.compile(r"^[A-Za-z0-9._-]+$")       # session names go into remote shell commands: nothing else is accepted
 STALL_MIN = int(CFG.get("stall_minutes", 12))
 LOAD_WARN = float(CFG.get("load_warn", 14))
 
@@ -53,10 +56,10 @@ def panes(rows):
             t = run(["tmux", "capture-pane", "-p", "-t", r["name"]], 5)
             out[r["name"]] = "\n".join(t.splitlines()[-16:]) if t else None
     for host, ssh in REMOTE.items():
-        names = [r["name"] for r in rows if r["host"] == host]
+        names = [r["name"] for r in rows if r["host"] == host and SAFE_NAME.match(r["name"])]
         if not names:
             continue
-        script = "export PATH=/usr/local/bin:$PATH; for s in %s; do echo @@$s; tmux capture-pane -p -t $s 2>/dev/null | tail -16; done; echo @@LOAD; uptime; echo @@SWAP; sysctl vm.swapusage" % " ".join(names)
+        script = "export PATH=%s:$PATH; for s in %s; do echo @@$s; tmux capture-pane -p -t $s 2>/dev/null | tail -16; done; echo @@LOAD; uptime; echo @@SWAP; sysctl vm.swapusage" % (REMOTE_PATH, " ".join(names))
         t = run(ssh + " " + shlex.quote(script), 25, shell=True)
         cur = None
         for n in names:
